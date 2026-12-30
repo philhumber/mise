@@ -28,7 +28,6 @@
 			isAuthenticated = true;
 			showLoginForm = false;
 			password = '';
-			showModal = true;
 		} else {
 			loginError = result.error || 'Login failed';
 		}
@@ -42,11 +41,7 @@
 	}
 
 	function handleUploadClick() {
-		if (isAuthenticated) {
-			showModal = true;
-		} else {
-			showLoginForm = true;
-		}
+		showModal = true;
 	}
 
 	function handleSuccess(slug: string) {
@@ -73,7 +68,7 @@
 		class="upload-button"
 		onclick={handleUploadClick}
 		aria-label="Upload recipe"
-		title={isAuthenticated ? 'Upload recipe' : 'Login to upload'}
+		title="Upload recipe"
 	>
 		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 			<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" />
@@ -92,6 +87,17 @@
 				<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" />
 			</svg>
 		</button>
+	{:else}
+		<button
+			class="logout-button"
+			onclick={() => { showLoginForm = true; }}
+			aria-label="Login"
+			title="Login to edit and delete"
+		>
+			<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+				<path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3" />
+			</svg>
+		</button>
 	{/if}
 </div>
 
@@ -101,7 +107,7 @@
 	<div class="login-overlay" onclick={() => { showLoginForm = false; password = ''; loginError = null; }} role="presentation">
 		<!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
 		<div class="login-popup" onclick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" tabindex="-1">
-			<p class="login-title">Enter password to upload</p>
+			<p class="login-title">Enter password to edit</p>
 			<input
 				type="password"
 				bind:value={password}

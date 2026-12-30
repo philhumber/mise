@@ -275,7 +275,7 @@ src/
 |----------|--------|-------------|
 | `/api/recipes.php` | GET | List all user recipes |
 | `/api/recipes.php?slug=X` | GET | Get single recipe |
-| `/api/recipes.php` | POST | Upload new recipe (markdown) |
+| `/api/recipes.php` | POST | Upload new recipe (markdown, no auth required) |
 | `/api/recipes.php?slug=X` | PUT | Update recipe |
 | `/api/recipes.php?slug=X` | DELETE | Delete recipe |
 
@@ -291,7 +291,7 @@ src/
 
 ### Authentication
 
-Simple session-based auth with a shared password. Upload functionality requires authentication.
+Simple session-based auth with a shared password. Uploading recipes is open; editing/deleting recipes and managing meals require authentication.
 
 ## Design Principles
 

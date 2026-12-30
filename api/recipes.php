@@ -5,7 +5,7 @@
  * GET /api/recipes.php              - List all user recipes
  * GET /api/recipes.php?slug=x       - Get single recipe by slug
  * GET /api/recipes.php?slug=x&edit=1 - Get recipe with markdown (requires auth)
- * POST /api/recipes.php             - Create new recipe (requires auth)
+ * POST /api/recipes.php             - Create new recipe
  * PUT /api/recipes.php?slug=x       - Update recipe (requires auth)
  * DELETE /api/recipes.php?slug=x    - Delete recipe (requires auth)
  */
@@ -100,10 +100,7 @@ function handleGet(): void
  */
 function handlePost(): void
 {
-    // Check authentication
-    if (!isAuthenticated()) {
-        sendError(401, 'Authentication required');
-    }
+    // Uploads are open - no authentication required
 
     // Get request body
     $body = file_get_contents('php://input');

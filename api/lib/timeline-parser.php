@@ -81,12 +81,12 @@ function normalizeTimelineMarker(string $marker): string
  */
 function getMarkerMinutes(string $marker): int
 {
-    // Special markers - Day-of is right before Service
+    // Special markers - Day-of is the morning of service, Service is last
     if ($marker === 'Service') {
         return 0;
     }
     if ($marker === 'Day-of') {
-        return 30; // 30 minutes, between T-1h and Service
+        return 10 * 60; // ~10h out: after T-24h/T-12h, before T-8h and shorter
     }
 
     // Parse T-Xm or T-Xh format
